@@ -1,0 +1,533 @@
+:root {
+  --cage-black: #0e1113;
+  --cage-panel: #171b1e;
+  --cage-line: #2a2f33;
+  --canvas-red: #c22a2a;
+  --canvas-red-dim: #7d1f1f;
+  --gold: #d4a72c;
+  --bone: #ece7dc;
+  --bone-dim: #a8a196;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
+  color: var(--bone);
+  background-color: var(--cage-black);
+  background-image: radial-gradient(
+      ellipse at 50% -10%,
+      rgba(28, 34, 38, 0.9) 0%,
+      rgba(14, 17, 19, 0.97) 55%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(230, 228, 220, 0.05) 0px,
+      rgba(230, 228, 220, 0.05) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(230, 228, 220, 0.05) 0px,
+      rgba(230, 228, 220, 0.05) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  background-attachment: fixed;
+  font-family: var(--font-body), Oswald, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.display,
+.game-title,
+.attribute-name,
+.division-name,
+.final-grade,
+.section-heading {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.mono,
+.round-counter,
+.score-display,
+.pick-value,
+.reveal-score,
+.final-average {
+  font-family: var(--font-mono), monospace;
+}
+
+/* ---------- layout shell ---------- */
+
+.app-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- card base ---------- */
+
+.card {
+  position: relative;
+  background: var(--cage-panel);
+  border: 1px solid var(--cage-line);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 1.75rem 1.5rem;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--canvas-red), var(--gold));
+}
+
+/* ---------- intro screen ---------- */
+
+.intro-screen {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.game-title {
+  font-size: clamp(2.75rem, 9vw, 4.5rem);
+  line-height: 1;
+  color: var(--bone);
+}
+
+.game-title .accent {
+  color: var(--canvas-red);
+}
+
+.game-subtitle {
+  color: var(--bone-dim);
+  font-size: 1rem;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+.mode-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.mode-toggle button {
+  background: transparent;
+  border: 1px solid var(--cage-line);
+  color: var(--bone-dim);
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.mode-toggle button:hover {
+  border-color: var(--gold);
+  color: var(--bone);
+}
+
+.mode-toggle button.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--cage-black);
+}
+
+.mode-description {
+  color: var(--bone-dim);
+  font-size: 0.95rem;
+}
+
+.rules-list {
+  list-style: none;
+  text-align: left;
+  color: var(--bone-dim);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+.rules-list li::before {
+  content: "— ";
+  color: var(--canvas-red);
+}
+
+.primary-button {
+  align-self: center;
+  background: var(--canvas-red);
+  border: 1px solid var(--canvas-red);
+  color: var(--bone);
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.primary-button:hover {
+  background: var(--canvas-red-dim);
+  border-color: var(--canvas-red-dim);
+}
+
+/* ---------- score strip ---------- */
+
+.score-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--cage-panel);
+  border: 1px solid var(--cage-line);
+  border-radius: 8px;
+}
+
+.round-counter,
+.score-display {
+  color: var(--gold);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.progress-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cage-line);
+  border: 1px solid var(--cage-line);
+}
+
+.dot.filled {
+  background: var(--bone-dim);
+  border-color: var(--bone-dim);
+}
+
+.dot.current {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 6px rgba(212, 167, 44, 0.7);
+}
+
+.dot.upcoming {
+  background: transparent;
+}
+
+/* ---------- picks so far ---------- */
+
+.picks-so-far {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.picks-so-far .section-heading {
+  font-size: 1.1rem;
+  color: var(--bone-dim);
+}
+
+.picks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pick-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: var(--bone-dim);
+  border-bottom: 1px solid var(--cage-line);
+  padding-bottom: 0.4rem;
+}
+
+.pick-attr {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.pick-name {
+  color: var(--bone);
+}
+
+.pick-division {
+  color: var(--bone-dim);
+  font-size: 0.75rem;
+}
+
+.pick-value {
+  margin-left: auto;
+  color: var(--bone);
+}
+
+/* ---------- restart control ---------- */
+
+.restart-control button {
+  background: transparent;
+  border: 1px solid var(--canvas-red-dim);
+  color: var(--bone-dim);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.restart-control button:hover {
+  border-color: var(--canvas-red);
+  color: var(--bone);
+}
+
+.restart-control button.armed {
+  background: var(--canvas-red);
+  border-color: var(--canvas-red);
+  color: var(--bone);
+}
+
+/* ---------- round card ---------- */
+
+.round-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.attribute-name {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  color: var(--bone);
+  line-height: 1;
+}
+
+.attribute-hint {
+  color: var(--bone-dim);
+  font-size: 0.9rem;
+}
+
+.division-name {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.respin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.respin-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.8rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.respin-button:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--cage-black);
+}
+
+.respin-button:disabled {
+  border-color: var(--cage-line);
+  color: var(--bone-dim);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.hard-mode-tag {
+  display: inline-block;
+  align-self: flex-start;
+  color: var(--bone-dim);
+  border: 1px solid var(--cage-line);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.fighter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.fighter-button {
+  flex: 1 1 auto;
+  min-width: 140px;
+  background: var(--cage-black);
+  border: 1px solid var(--cage-line);
+  color: var(--bone);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.fighter-button:hover {
+  border-color: var(--canvas-red);
+  color: var(--bone);
+  background: rgba(194, 42, 42, 0.12);
+}
+
+/* ---------- reveal card ---------- */
+
+.reveal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.reveal-fighter {
+  font-size: 1.4rem;
+  color: var(--bone);
+}
+
+.reveal-meta {
+  color: var(--bone-dim);
+  font-size: 0.9rem;
+}
+
+.reveal-score {
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  color: var(--gold);
+  line-height: 1;
+}
+
+.reveal-score.perfect {
+  animation: perfect-glow 1.6s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+@keyframes perfect-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px 2px rgba(212, 167, 44, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 28px 8px rgba(212, 167, 44, 0.85);
+  }
+}
+
+.perfect-tag {
+  color: var(--gold);
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+.verdict {
+  font-size: 1.1rem;
+  color: var(--bone);
+}
+
+/* ---------- final card ---------- */
+
+.final-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.final-grade {
+  font-size: clamp(5rem, 20vw, 8rem);
+  line-height: 1;
+  color: var(--gold);
+}
+
+.final-average {
+  font-size: 1.3rem;
+  color: var(--bone);
+}
+
+.final-mode {
+  color: var(--bone-dim);
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.final-tape {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 1.25rem 0.85rem 3rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+  }
+
+  .score-strip {
+    justify-content: flex-start;
+  }
+
+  .fighter-button {
+    min-width: 100%;
+  }
+}
